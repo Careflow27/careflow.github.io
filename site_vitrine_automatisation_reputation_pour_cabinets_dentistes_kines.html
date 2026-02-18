@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Careflow | Automatisation patient pour cabinets</title>
+  <meta name="description" content="Careflow : automatisation patient (avis Google, confirmations RDV, réduction des no-shows, suivi post-soins). Spécialisé dentistes & kinés." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans">
+
+  <!-- Top bar -->
+  <div class="w-full border-b border-white/10 bg-slate-950/80 backdrop-blur supports-[backdrop-filter]:bg-slate-950/60 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-white/10 grid place-items-center border border-white/10">
+          <span class="text-sm font-semibold">CF</span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-semibold">Careflow</div>
+          <div class="text-xs text-slate-300">Automatisation patient • Réputation • RDV</div>
+        </div>
+      </div>
+      <div class="hidden md:flex items-center gap-6 text-sm text-slate-200">
+        <a href="#problemes" class="hover:text-white">Problèmes</a>
+        <a href="#solution" class="hover:text-white">Solution</a>
+        <a href="#offres" class="hover:text-white">Offres</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+      </div>
+      <a href="#contact" class="inline-flex items-center gap-2 rounded-xl bg-white text-slate-950 px-4 py-2 text-sm font-semibold hover:opacity-90">
+        Demander un audit
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <header class="relative">
+    <div class="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-transparent"></div>
+    <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 relative">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 text-xs text-slate-200">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            Spécialisé cabinets dentaires & kinés (Liège & alentours)
+          </div>
+          <h1 class="mt-5 text-4xl md:text-5xl font-bold tracking-tight">
+            Réduisez les rendez-vous perdus.
+            <span class="text-slate-300">Améliorez vos avis.</span>
+          </h1>
+          <p class="mt-5 text-slate-300 text-lg leading-relaxed">
+            On met en place un système simple et automatisé : confirmations RDV, rappels, demandes d’avis intelligentes,
+            réponses professionnelles aux avis, et suivi post-soins. Objectif : <span class="text-white font-medium">plus de confiance</span> et <span class="text-white font-medium">moins de trous d’agenda</span>.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="#contact" class="inline-flex justify-center items-center gap-2 rounded-2xl bg-white text-slate-950 px-5 py-3 text-sm font-semibold hover:opacity-90">
+              Audit gratuit (15 min)
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#offres" class="inline-flex justify-center items-center rounded-2xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-semibold hover:bg-white/10">
+              Voir les offres
+            </a>
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-4 text-sm">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-white font-semibold">No‑show</div>
+              <div class="text-slate-300 mt-1">Rappels + reconfirmation</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-white font-semibold">Réputation</div>
+              <div class="text-slate-300 mt-1">Avis positifs en continu</div>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="text-white font-semibold">Suivi</div>
+              <div class="text-slate-300 mt-1">Messages post‑soins</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-6 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <div>
+                <div class="text-sm text-slate-300">Ce qu’on installe en 7 jours</div>
+                <div class="text-xl font-semibold mt-1">Système Patient Automatisé</div>
+              </div>
+              <div class="h-10 w-10 rounded-2xl bg-white/10 grid place-items-center border border-white/10">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-3">
+              <div class="flex gap-3 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                <div class="mt-0.5">✅</div>
+                <div>
+                  <div class="font-semibold">Confirmation RDV + rappels</div>
+                  <div class="text-sm text-slate-300">SMS/WhatsApp/email selon votre flux</div>
+                </div>
+              </div>
+              <div class="flex gap-3 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                <div class="mt-0.5">✅</div>
+                <div>
+                  <div class="font-semibold">Collecte d’avis intelligente</div>
+                  <div class="text-sm text-slate-300">Satisfaits → Google | Insatisfaits → feedback privé</div>
+                </div>
+              </div>
+              <div class="flex gap-3 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                <div class="mt-0.5">✅</div>
+                <div>
+                  <div class="font-semibold">Réponses pro aux avis</div>
+                  <div class="text-sm text-slate-300">Ton cabinet reste calme, crédible, humain</div>
+                </div>
+              </div>
+              <div class="flex gap-3 rounded-2xl border border-white/10 bg-slate-950/40 p-4">
+                <div class="mt-0.5">✅</div>
+                <div>
+                  <div class="font-semibold">Suivi post‑soins</div>
+                  <div class="text-sm text-slate-300">Moins d’anxiété, plus de retours positifs</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-4 text-sm text-slate-300">
+              <span class="font-semibold text-white">RGPD :</span> on travaille avec des messages et des flux conformes, et on minimise les données. Export possible à tout moment.
+            </div>
+          </div>
+
+          <div class="absolute -bottom-6 -left-6 hidden md:block rounded-3xl border border-white/10 bg-slate-950/70 p-4 backdrop-blur">
+            <div class="text-xs text-slate-300">Impact typique</div>
+            <div class="mt-1 font-semibold">-20% à -40% no‑show</div>
+            <div class="text-xs text-slate-400 mt-1">selon votre flux de RDV</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Problems -->
+  <section id="problemes" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-bold">Les 4 problèmes qui coûtent le plus cher</h2>
+      <p class="mt-3 text-slate-300">On intervient là où un cabinet perd de l’argent sans le voir : annulations, réputation, conversions, suivi.</p>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-2 gap-6">
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <div class="text-xl font-semibold">1) No‑show & annulations</div>
+        <p class="mt-2 text-slate-300">Des créneaux vides = perte directe. On reconfirme et on sécurise l’agenda.</p>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <div class="text-xl font-semibold">2) Mauvaise note Google</div>
+        <p class="mt-2 text-slate-300">Une note basse freine les nouveaux patients et augmente l’anxiété. On relance les satisfaits et on gère les avis proprement.</p>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <div class="text-xl font-semibold">3) Manque de suivi patient</div>
+        <p class="mt-2 text-slate-300">Après le soin, le patient n’est pas accompagné → frustrations → avis négatifs. On automatise un suivi simple et humain.</p>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <div class="text-xl font-semibold">4) Trop de charge au secrétariat</div>
+        <p class="mt-2 text-slate-300">Téléphone, confirmations, questions répétitives. On automatise sans déshumaniser.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution -->
+  <section id="solution" class="border-y border-white/10 bg-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <div class="grid lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-1">
+          <h2 class="text-3xl font-bold">Notre méthode</h2>
+          <p class="mt-3 text-slate-300">On installe un système simple, puis on optimise chaque mois. Pas de blabla : du concret mesurable.</p>
+        </div>
+        <div class="lg:col-span-2 grid md:grid-cols-3 gap-6">
+          <div class="rounded-3xl border border-white/10 bg-slate-950/40 p-6">
+            <div class="text-sm text-slate-300">Étape 1</div>
+            <div class="mt-1 text-xl font-semibold">Audit</div>
+            <p class="mt-2 text-slate-300">On repère où vous perdez des RDV et des avis.</p>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-slate-950/40 p-6">
+            <div class="text-sm text-slate-300">Étape 2</div>
+            <div class="mt-1 text-xl font-semibold">Installation</div>
+            <p class="mt-2 text-slate-300">On configure vos messages, rappels et demandes d’avis.</p>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-slate-950/40 p-6">
+            <div class="text-sm text-slate-300">Étape 3</div>
+            <div class="mt-1 text-xl font-semibold">Optimisation</div>
+            <p class="mt-2 text-slate-300">Chaque mois : ajustements, suivi, réponses aux avis.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Offers -->
+  <section id="offres" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-bold">Offres</h2>
+      <p class="mt-3 text-slate-300">Deux formats simples : cabinet individuel ou centre multi-praticiens. (Tarifs “partenaire pilote” possibles pour un premier cabinet.)</p>
+    </div>
+
+    <div class="mt-10 grid lg:grid-cols-2 gap-6">
+      <!-- Solo -->
+      <div class="rounded-3xl border border-white/10 bg-white/5 p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="text-sm text-slate-300">Cabinet individuel</div>
+            <div class="text-2xl font-semibold mt-1">Réputation & RDV</div>
+          </div>
+          <div class="px-3 py-1 rounded-full border border-white/10 bg-slate-950/40 text-xs text-slate-200">Best starter</div>
+        </div>
+        <div class="mt-6">
+          <div class="text-4xl font-bold">€300<span class="text-base font-medium text-slate-300">/mois</span></div>
+          <div class="text-slate-300 mt-2">Installation : <span class="text-white font-semibold">€900</span> (one‑shot)</div>
+        </div>
+        <ul class="mt-6 space-y-3 text-slate-200">
+          <li class="flex gap-2"><span>✅</span>Confirmations & rappels RDV</li>
+          <li class="flex gap-2"><span>✅</span>Collecte d’avis intelligente</li>
+          <li class="flex gap-2"><span>✅</span>Réponses professionnelles aux avis</li>
+          <li class="flex gap-2"><span>✅</span>Suivi post‑soins (messages rassurants)</li>
+          <li class="flex gap-2"><span>✅</span>Support & petites corrections</li>
+        </ul>
+        <a href="#contact" class="mt-8 inline-flex w-full justify-center items-center rounded-2xl bg-white text-slate-950 px-5 py-3 text-sm font-semibold hover:opacity-90">Demander un audit</a>
+      </div>
+
+      <!-- Multi -->
+      <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-8">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <div class="text-sm text-slate-300">Centre multi‑praticiens</div>
+            <div class="text-2xl font-semibold mt-1">Multi‑Agendas</div>
+          </div>
+          <div class="px-3 py-1 rounded-full border border-white/10 bg-slate-950/40 text-xs text-slate-200">Pour 5+ praticiens</div>
+        </div>
+        <div class="mt-6">
+          <div class="text-4xl font-bold">€490<span class="text-base font-medium text-slate-300">/mois</span></div>
+          <div class="text-slate-300 mt-2">Installation : <span class="text-white font-semibold">€1 200</span> (one‑shot)</div>
+        </div>
+        <ul class="mt-6 space-y-3 text-slate-200">
+          <li class="flex gap-2"><span>✅</span>Flux par praticien / par agenda</li>
+          <li class="flex gap-2"><span>✅</span>Gestion no‑show & remplissage rapide</li>
+          <li class="flex gap-2"><span>✅</span>Réputation & réponses aux avis (centralisé)</li>
+          <li class="flex gap-2"><span>✅</span>Tableau de bord (RDV confirmés / avis)</li>
+          <li class="flex gap-2"><span>✅</span>Support prioritaire</li>
+        </ul>
+        <a href="#contact" class="mt-8 inline-flex w-full justify-center items-center rounded-2xl bg-white text-slate-950 px-5 py-3 text-sm font-semibold hover:opacity-90">Demander un audit</a>
+      </div>
+    </div>
+
+    <div class="mt-10 rounded-3xl border border-white/10 bg-slate-950/40 p-6 text-sm text-slate-300">
+      <div class="font-semibold text-white">Option “Pilote” (1er cabinet)</div>
+      <p class="mt-2">Si vous acceptez d’être cabinet partenaire (retours + témoignage + autorisation d’afficher vos résultats), on peut activer un tarif fondateur pendant 3 mois.</p>
+    </div>
+  </section>
+
+  <!-- Testimonials / Proof -->
+  <section class="border-y border-white/10 bg-white/5">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-1">
+          <h2 class="text-3xl font-bold">Preuves & résultats</h2>
+          <p class="mt-3 text-slate-300">Au début, on démarre avec un cabinet partenaire pilote. Ensuite, on affiche des résultats concrets : avis, confirmations, no‑show.</p>
+        </div>
+        <div class="md:col-span-2 grid md:grid-cols-2 gap-6">
+          <div class="rounded-3xl border border-white/10 bg-slate-950/40 p-6">
+            <div class="text-sm text-slate-300">Avant / Après</div>
+            <div class="mt-1 text-xl font-semibold">No‑show</div>
+            <p class="mt-2 text-slate-300">Objectif : -20% à -40% selon le flux.</p>
+          </div>
+          <div class="rounded-3xl border border-white/10 bg-slate-950/40 p-6">
+            <div class="text-sm text-slate-300">Avant / Après</div>
+            <div class="mt-1 text-xl font-semibold">Avis Google</div>
+            <p class="mt-2 text-slate-300">Plus d’avis positifs, réponses pro aux avis négatifs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-6xl mx-auto px-4 py-16">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl font-bold">FAQ</h2>
+      <p class="mt-3 text-slate-300">Les questions que les cabinets posent presque toujours.</p>
+    </div>
+
+    <div class="mt-10 grid md:grid-cols-2 gap-6">
+      <details class="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <summary class="cursor-pointer font-semibold">Pourquoi payer l’installation ?</summary>
+        <p class="mt-3 text-slate-300">Parce que chaque cabinet a son fonctionnement : messages, rappels, agendas, secrétariat. L’installation couvre la configuration personnalisée, les tests et la mise en route sans erreur avec vos patients.</p>
+      </details>
+      <details class="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <summary class="cursor-pointer font-semibold">Si on stoppe l’abonnement, on garde le logiciel ?</summary>
+        <p class="mt-3 text-slate-300">Non. Comme un logiciel médical en abonnement, vous louez l’usage. À la fin, l’accès aux automatisations est suspendu. Vos données restent exportables.</p>
+      </details>
+      <details class="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <summary class="cursor-pointer font-semibold">Est-ce compatible RGPD ?</summary>
+        <p class="mt-3 text-slate-300">On minimise les données et on privilégie des messages neutres. Les flux sont conçus pour respecter la confidentialité. Export et suppression possibles sur demande.</p>
+      </details>
+      <details class="rounded-3xl border border-white/10 bg-white/5 p-6">
+        <summary class="cursor-pointer font-semibold">Combien de temps pour voir un effet ?</summary>
+        <p class="mt-3 text-slate-300">Le no‑show et les confirmations bougent souvent dès les premières semaines. Les avis Google s’améliorent sur 4 à 8 semaines selon le volume de patients.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="border-t border-white/10 bg-gradient-to-b from-white/5 to-transparent">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <div class="grid lg:grid-cols-2 gap-10 items-start">
+        <div>
+          <h2 class="text-3xl font-bold">Audit gratuit (15 min)</h2>
+          <p class="mt-3 text-slate-300">On regarde votre note Google, vos points de friction (no‑show, messages, accueil), puis on vous dit ce qu’on peut corriger rapidement.</p>
+          <div class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="font-semibold">Coordonnées</div>
+            <div class="mt-2 text-slate-300 text-sm">📍 Liège • Belgique</div>
+            <div class="mt-1 text-slate-300 text-sm">📞 <span class="text-white">0455 12 79 09</span></div>
+            <div class="mt-1 text-slate-300 text-sm">✉️ <span class="text-white">Careflow.be@gmail.com</span></div>
+            <div class="mt-4 text-xs text-slate-400">Remplace les champs entre crochets avant d’envoyer au client.</div>
+          </div>
+        </div>
+
+        <div class="rounded-3xl border border-white/10 bg-white/5 p-8">
+          <div class="text-lg font-semibold">Formulaire (copier/coller dans un Google Form si tu veux)</div>
+          <form class="mt-6 space-y-4" onsubmit="event.preventDefault(); alert('Formulaire de démonstration — remplace par un Google Form ou un outil de contact.');">
+            <div>
+              <label class="text-sm text-slate-300">Nom du cabinet</label>
+              <input class="mt-1 w-full rounded-2xl bg-slate-950/60 border border-white/10 px-4 py-3 text-sm outline-none focus:border-white/30" placeholder="Cabinet …" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="text-sm text-slate-300">Nom</label>
+                <input class="mt-1 w-full rounded-2xl bg-slate-950/60 border border-white/10 px-4 py-3 text-sm outline-none focus:border-white/30" placeholder="M. / Mme …" />
+              </div>
+              <div>
+                <label class="text-sm text-slate-300">Téléphone</label>
+                <input class="mt-1 w-full rounded-2xl bg-slate-950/60 border border-white/10 px-4 py-3 text-sm outline-none focus:border-white/30" placeholder="04…" />
+              </div>
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Email</label>
+              <input type="email" class="mt-1 w-full rounded-2xl bg-slate-950/60 border border-white/10 px-4 py-3 text-sm outline-none focus:border-white/30" placeholder="cabinet@…" />
+            </div>
+            <div>
+              <label class="text-sm text-slate-300">Votre priorité</label>
+              <select class="mt-1 w-full rounded-2xl bg-slate-950/60 border border-white/10 px-4 py-3 text-sm outline-none focus:border-white/30">
+                <option>Réduire les no‑shows</option>
+                <option>Améliorer la note Google</option>
+                <option>Automatiser le secrétariat</option>
+                <option>Tout optimiser</option>
+              </select>
+            </div>
+            <button class="w-full rounded-2xl bg-white text-slate-950 px-5 py-3 text-sm font-semibold hover:opacity-90">Envoyer</button>
+          </form>
+
+          <div class="mt-6 text-xs text-slate-400">
+            Astuce : mets ici un lien Calendly/Cal.com pour réserver un créneau.
+          </div>
+        </div>
+      </div>
+
+      <footer class="mt-16 pt-8 border-t border-white/10 text-xs text-slate-400 flex flex-col md:flex-row gap-3 md:items-center md:justify-between">
+        <div>© <span id="y"></span> Careflow. Tous droits réservés.</div>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-slate-200">Mentions légales</a>
+          <a href="#" class="hover:text-slate-200">Politique RGPD</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
